@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>⚠️ SYSTEM BREACH ⚠️</title>
+    <style>
+        body {
+            background-color: #000;
+            color: #0dff00; /* Classic Hacker Green */
+            font-family: 'Courier New', Courier, monospace;
+            padding: 15px;
+            margin: 0;
+            line-height: 1.6;
+        }
+
+        .error-text {
+            color: #ff0000; /* Danger Red */
+            font-weight: bold;
+        }
+
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 15px;
+            background-color: #0dff00;
+            animation: blink 0.6s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="display"></div>
+    <span class="cursor"></span>
+
+    <script>
+        const log = [
+            ">> CONNECTION ESTABLISHED: REMOTE_USER_IP: 103.21.54.91",
+            ">> ACCESSING ANDROID_ROOT_KERNEL...",
+            ">> BYPASSING 2FA AUTHENTICATION... SUCCESS",
+            ">> [ERROR] FIREWALL DETECTED!",
+            ">> INJECTING SQL_EXPLOIT_V4.3...",
+            ">> FIREWALL DISABLED. ACCESS GRANTED.",
+            ">> EXTRACTING DATA FROM /INTERNAL_STORAGE/...",
+            ">> SCANNING WHATSAPP DATABASE...",
+            ">> Found: 14,320 Messages, 1,200 Images",
+            ">> [SYSTEM] STARTING REMOTE DATA DOWNLOAD...",
+            ">> Progress: [##########..........] 50%",
+            ">> Progress: [##################..] 90%",
+            ">> Progress: [####################] 100%",
+            ">> DOWNLOAD COMPLETE.",
+            ">> ACCESSING FRONT_CAMERA... CAPTURING IMAGE...",
+            ">> ACCESSING MICROPHONE... RECORDING AUDIO...",
+            ">> [WARNING] TRACE DETECTED! ENCRYPTING LOGS...",
+            ">> SYSTEM COMPROMISED BY: SUBHAJIT_THE_HACKER",
+            ">> GOODBYE. 👋"
+        ];
+
+        const display = document.getElementById("display");
+        let line = 0;
+        let char = 0;
+
+        function startTyping() {
+            if (line < log.length) {
+                // Agar line mein [ERROR] ya [WARNING] hai toh use laal (Red) kardo
+                let currentLine = log[line];
+                let isError = currentLine.includes("[ERROR]") || currentLine.includes("[WARNING]");
+                
+                if (char === 0) {
+                    display.innerHTML += isError ? '<span class="error-text">' : '<span>';
+                }
+
+                if (char < currentLine.length) {
+                    display.innerHTML += currentLine.charAt(char);
+                    char++;
+                    setTimeout(startTyping, Math.random() * 50 + 20); // Dynamic Speed
+                } else {
+                    display.innerHTML += '</span><br>';
+                    line++;
+                    char = 0;
+                    // Screen ko niche scroll karne ke liye
+                    window.scrollTo(0, document.body.scrollHeight);
+                    setTimeout(startTyping, 800); // Line ke beech ka gap
+                }
+            }
+        }
+
+        setTimeout(startTyping, 1000);
+    </script>
+</body>
+</html>
